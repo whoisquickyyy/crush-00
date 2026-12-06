@@ -1,104 +1,87 @@
 <div align="center">
 
-<img src="src-tauri/icons/logo.svg" width="84" height="84" alt="CRUSH // 00" />
+<img src="src-tauri/icons/icon.png" width="110" alt="crush // 00" />
 
-<h1>CRUSH // 00</h1>
+# crush // 00
 
-<p>
-  <strong>Компактный индустриальный пресс для экстремального сжатия медиа, конвертации и генерации стикеров Telegram / Discord.</strong>
-</p>
+компактный пресс для сжатия медиа, конвертации и генерации стикеров telegram и discord
 
-<p>
-  <a href="https://github.com/whoisquickyyy/crush-00/releases/latest">
-    <img src="https://img.shields.io/github/v/release/whoisquickyyy/crush-00?style=flat-square&label=Download&color=5E8B7E" alt="Download Latest Release" />
-  </a>
-  <img src="https://img.shields.io/badge/Tauri-v2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
-  <img src="https://img.shields.io/badge/Rust-1.80+-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/Svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white" alt="Svelte 5" />
-  <img src="https://img.shields.io/badge/FFmpeg-Sidecar-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
-  <img src="https://img.shields.io/badge/UI-RU%20%2F%20EN-5E8B7E?style=flat-square" alt="RU / EN" />
-</p>
+[![версия](https://img.shields.io/badge/версия-0.1.0-5E8B7E?style=flat-square)](https://github.com/whoisquickyyy/crush-00/releases)
+[![статус](https://img.shields.io/badge/статус-бета-orange?style=flat-square)](https://github.com/whoisquickyyy/crush-00/releases)
+[![платформы](https://img.shields.io/badge/платформы-windows-lightgrey?style=flat-square)](#сборка)
 
-<p>
-  <a href="#скриншоты">Скриншоты</a> •
-  <a href="#возможности">Возможности</a> •
-  <a href="#пресеты">Пресеты</a> •
-  <a href="#установка-и-сборка">Установка и сборка</a>
-</p>
+[![tauri](https://img.shields.io/badge/tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app)
+[![svelte](https://img.shields.io/badge/svelte-5-FF3E00?style=flat-square&logo=svelte&logoColor=white)](https://svelte.dev)
+[![typescript](https://img.shields.io/badge/typescript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![rust](https://img.shields.io/badge/rust-stable-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
+
+[![последний коммит](https://img.shields.io/github/last-commit/whoisquickyyy/crush-00?style=flat-square&label=последний%20коммит)](https://github.com/whoisquickyyy/crush-00/commits)
+[![релиз](https://img.shields.io/github/v/release/whoisquickyyy/crush-00?style=flat-square&label=релиз)](https://github.com/whoisquickyyy/crush-00/releases)
 
 </div>
-
----
-
-## О проекте
-
-**CRUSH // 00** — это быстрая утилита в стиле **Dark Precision / Industrial Brutalism** (`440×610 px`), созданная для тех, кому нужно мгновенно ужать видео под лимиты Discord/Telegram, почистить фото от EXIF или собрать валидный стикерпак без громоздких комбайнов.
-
-- **Безрамочный компактный интерфейс** с режимом поверх всех окон (`[ PIN ]`)
-- **Нативный Drag & Drop** пачек файлов + перетаскивание готовых файлов мышкой прямо в мессенджеры
-- **Автодетект GPU** (`h264_nvenc`, `h264_videotoolbox`) с автоматическим фоллбэком на `libx264`
-- **Потоковый прогресс** в реальном времени и телеметрия сэкономленного места за сессию
-- **Двуязычный интерфейс (`RU / EN`)** и встроенная проверка обновлений из **GitHub Releases**
-
----
-
-## Скриншоты
 
 <div align="center">
-  <table>
-    <tr>
-      <td align="center"><sub><b>[ АВТО ] — Главный экран пресса</b></sub></td>
-      <td align="center"><sub><b>[ TG ПАК ] — Стикеры и эмодзи</b></sub></td>
-    </tr>
-    <tr>
-      <td><img src="docs/screenshots/main-auto.png" width="330" alt="CRUSH 00 Auto Mode" /></td>
-      <td><img src="docs/screenshots/tg-pack.png" width="330" alt="CRUSH 00 TG Pack Mode" /></td>
-    </tr>
-  </table>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/main-auto.png" alt="главный экран" /></td>
+<td width="50%"><img src="docs/screenshots/tg-pack.png" alt="генератор стикеров" /></td>
+</tr>
+</table>
+
 </div>
 
----
+вся обработка идёт локально на стороне rust-ядра: интерфейс вызывает tauri-команды, видео и аудио проходят через встроенные sidecar-бинарники `ffmpeg` и `ffprobe` с потоковым прогрессом, а изображения сжимаются нативно через `image`, `webp` и `rayon`.
 
-## Пресеты
+## что внутри
 
-| Режим | Пресет | Что делает |
-| :--- | :--- | :--- |
-| **`[ АВТО ]`** | Авто-маршрутизация | Видео → `Discord/TG ≤ 10 MB`, Фото → `WebP 82%`, Аудио → `MP3 320K` |
-| **`[ ВИДЕО ]`** | `DISCORD / TG` | Расчёт видеобитрейта под лимит **≤ 10 MB** или **≤ 25 MB** с авто-дожатием |
-| **`[ ВИДЕО ]`** | `WEB H.264` | Кодирование с `CRF 23` и `-movflags +faststart` для мгновенного стриминга |
-| **`[ ВИДЕО ]`** | `ЦИКЛ WEBM / GIF` | Зацикленный `VP9 .webm` или оптимизированный `.gif` (`palettegen`/`paletteuse`) |
-| **`[ ВИДЕО ]`** | `ИЗВЛЕЧЬ АУДИО` | Извлечение дорожки в `MP3 320K` или `WAV (16-bit, 44.1 kHz)` |
-| **`[ ФОТО ]`** | `WEBP 82%` | Многопоточная конвертация PNG/JPG в WebP на Rust + `rayon` |
-| **`[ ФОТО ]`** | `БЕЗ ПОТЕРЬ` | Пересохранение без EXIF-метаданных + опциональный ресайз (`1080P` / `2K`) |
-| **`[ АУДИО ]`** | `MP3 320K` / `WAV` | Конвертация в `320 kbps MP3` или чистый `PCM 16-bit / 44.1 kHz` |
-| **`[ TG ПАК ]`** | `TG СТИКЕР (512PX)` | Ресайз до `512px`, сжатие **≤ 512 KB**, опция `+ 4PX БЕЛАЯ ОБВОДКА` |
-| **`[ TG ПАК ]`** | `TG ВИДЕО (.WEBM)` | `libvpx-vp9`, без звука, `≤ 30 FPS`, `≤ 3.0 сек` (trim/speedup), `yuva420p`, **≤ 256 KB** |
-| **`[ TG ПАК ]`** | `TG ЭМОДЗИ (100x100)` | Холст `100×100` (статика **≤ 256 KB** или VP9 **≤ 64 KB**) |
-| **`[ TG ПАК ]`** | `DISCORD ASSET` | Эмодзи `128×128` или стикер `320×320` строго **≤ 256 KB** (включая GIF) |
+### видео
 
----
+- **discord / tg (≤ 10 mb / ≤ 25 mb)** — узнаёт длительность через `ffprobe`, считает целевой видеобитрейт по формуле `((target_kb * 8) / duration_sec) - audio_kbps` и при необходимости пережимает, чтобы файл гарантированно влез в лимит
+- **web h.264** — кодирование с `crf 23` и `-movflags +faststart`
+- **цикл webm / gif** — зацикленный `libvpx-vp9` `.webm` или `.gif` с генерацией палитры (`palettegen` / `paletteuse`)
+- **извлечь аудио** — выгрузка звуковой дорожки в `mp3 320k` или `wav`
+- автодетект аппаратных энкодеров при старте (`h264_nvenc`, `h264_videotoolbox`) с фоллбэком на `libx264`
 
-## Установка и сборка
+### изображения
 
-### Зависимости
-- **Node.js** 20+ и `npm`
-- **Rust** (`cargo`, `rustc`)
-- Бинарники `ffmpeg` и `ffprobe` в `src-tauri/binaries/` (подробнее: [src-tauri/binaries/README.md](src-tauri/binaries/README.md))
+- **webp 82%** — быстрая многопоточная конвертация png и jpg в webp через `rayon`
+- **без потерь (no exif)** — пересохранение со снятием всех exif-метаданных и опциональным ресайзом (`ориг` / `1080p` / `2k`)
 
-### Запуск в режиме разработки
+### стикеры и эмодзи
+
+- **tg стикер (512px)** — пропорциональный ресайз длинной стороны до `512px`, итеративное сжатие в `.webp` / `.png` до `≤ 512 kb` и опциональная белая обводка `+ 4px` по альфа-каналу
+- **tg видео (.webm)** — `libvpx-vp9`, строго без звука (`-an`), `≤ 30 fps`, сохранение прозрачности (`yuva420p`), длительность `≤ 3.0 сек` (обрезка или ускорение `setpts`) и автоподбор битрейта под `≤ 256 kb`
+- **tg эмодзи (100x100)** — центрирование на прозрачный холст `100x100` (статика `≤ 256 kb` или видео vp9 `≤ 64 kb`)
+- **discord эмодзи / стикер** — ресайз `128x128` или `320x320` со сжатием строго `≤ 256 kb` (для gif — подбор fps и палитры)
+- после обработки в карточке выводится бейдж валидации (`TG_READY • 512x480 • 192 KB • VP9`)
+
+### аудио
+
+- **mp3 320k** — кодирование через `libmp3lame`
+- **чистый wav** — `pcm_s16le`, `44.1 khz`, стерео
+
+### интерфейс и обновления
+
+- компактное безрамочное окно `440x610` в стиле dark precision с режимом поверх всех окон (`[ PIN ]`)
+- нативный drag & drop пачки файлов, выбор через диалог и перетаскивание готового файла мышкой из очереди прямо в telegram или discord
+- переключатель языка `ru / en` в шапке и встроенная проверка релизов с github (`обн` / `upd`) с загрузкой установщика
+
+## сборка
+
+### windows
+
+нужны node 20+, rust stable; webview2 в windows 10/11 есть из коробки. перед сборкой положите `ffmpeg-x86_64-pc-windows-msvc.exe` и `ffprobe-x86_64-pc-windows-msvc.exe` в `src-tauri/binaries/` (подробнее в [src-tauri/binaries/README.md](src-tauri/binaries/README.md)).
+
 ```bash
 npm install
-npm run tauri dev
+npm run tauri dev      # разработка
+npm run tauri build    # релиз + установщики (.exe / .msi)
 ```
 
-### Сборка релизного бинарника / установщика
-```bash
-npm run tauri build
-```
-Готовый `.exe` и установщики (NSIS / MSI) появятся в `src-tauri/target/release/bundle/`.
+готовые установщики лежат в [releases](https://github.com/whoisquickyyy/crush-00/releases/latest).
 
----
+## что стоит учитывать
 
-<div align="center">
-  <sub>Built with Tauri v2, Rust & Svelte 5 — CRUSH // 00</sub>
-</div>
+- бинарники `ffmpeg` и `ffprobe` не лежат в git-репозитории из-за ограничения github в 100 mb, но автоматически подтягиваются при сборке через github actions
+- аппаратное кодирование (`GPU READY`) включается только если тестовый прогон `h264_nvenc` / `h264_videotoolbox` прошёл успешно, иначе используется `CPU_MODE` (`libx264`)
