@@ -1,0 +1,21 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Rust / Tauri
+src-tauri/target/
+src-tauri/gen/
+*.pdb
+
+# Large FFmpeg sidecar binaries (exceed GitHub 100MB limit)
+src-tauri/binaries/*.exe
+src-tauri/binaries/ffmpeg-*
+src-tauri/binaries/ffprobe-*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

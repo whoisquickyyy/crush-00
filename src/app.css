@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Inter", "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-radius: 0px;
+  }
+
+  html,
+  body,
+  #app {
+    width: 440px;
+    height: 610px;
+    margin: 0;
+    padding: 0;
+    background-color: #09090b;
+    color: #ededef;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    user-select: none;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brutalist custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #222226;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6e6e77;
+}
