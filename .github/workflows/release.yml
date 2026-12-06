@@ -1,0 +1,48 @@
+name: Release CRUSH // 00
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Download FFmpeg & FFprobe sidecars
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path src-tauri/binaries | Out-Null
+          Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile ffmpeg.zip
+          Expand-Archive -Path ffmpeg.zip -DestinationPath ffmpeg_tmp -Force
+          $binDir = (Get-ChildItem -Path ffmpeg_tmp -Directory | Select-Object -First 1).FullName + "\bin"
+          Copy-Item "$binDir\ffmpeg.exe" "src-tauri/binaries/ffmpeg-x86_64-pc-windows-msvc.exe" -Force
+          Copy-Item "$binDir\ffprobe.exe" "src-tauri/binaries/ffprobe-x86_64-pc-windows-msvc.exe" -Force
+          Remove-Item ffmpeg.zip, ffmpeg_tmp -Recurse -Force
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "CRUSH // 00 ${{ github.ref_name }}"
+          releaseBody: "Автоматическая сборка CRUSH // 00."
+          releaseDraft: false
+          prerelease: false
